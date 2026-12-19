@@ -215,6 +215,14 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/auto_pair"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/home_wireless_adb_auto_pair_button"
+            app:icon="@drawable/ic_baseline_link_24" />
+
         <LinearLayout
             android:id="@+id/step1"
             android:layout_width="match_parent"

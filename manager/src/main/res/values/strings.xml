@@ -25,6 +25,29 @@
     <string name="home_wireless_adb_description_pre_11"><![CDATA[Before Android 11, connecting to a computer is required to enable Wireless debugging.]]></string>
     <string name="home_wireless_adb_view_guide_button">Step-by-step guide</string>
 
+    <!-- Wireless ADB auto pairing -->
+    <string name="home_wireless_adb_auto_pair_button">Auto pair (no code input)</string>
+    <string name="adb_auto_pair_a11y_label">Shizuku auto pairing</string>
+    <string name="adb_auto_pair_a11y_description">Used only while Shizuku automatically completes Wireless debugging pairing: reads the pairing code from the system dialog and taps settings controls. Shizuku does not collect or upload any screen content.</string>
+    <string name="adb_auto_pair_a11y_required_title">Accessibility permission required</string>
+    <string name="adb_auto_pair_a11y_required_message">Automatic pairing needs the accessibility service to enable Wireless debugging, open the pairing dialog and read the six-digit pairing code, so you do not have to type it in.\n\nShizuku only uses the service during pairing and does not collect screen content. You can grant it in Accessibility settings, or switch to manual pairing.</string>
+    <string name="adb_auto_pair_a11y_open_settings">Open accessibility settings</string>
+    <string name="adb_auto_pair_manual_action">Manual pairing</string>
+    <string name="adb_auto_pair_open_settings_failed">Unable to open system settings</string>
+    <string name="adb_auto_pair_requires_android_11">Auto pairing requires Android 11 or later</string>
+    <string name="adb_auto_pair_wifi_required">Connect to Wi-Fi first; Wireless debugging requires a Wi-Fi connection</string>
+    <string name="adb_auto_pair_running">Auto pairing in progress. Please keep hands off the settings screens</string>
+    <string name="adb_auto_pair_a11y_not_ready">Accessibility service is not ready. Try again or use manual pairing</string>
+    <string name="adb_auto_pair_manual_fallback">Auto navigation stopped. Please open \"Wireless debugging &gt; Pair device with pairing code\" manually; Shizuku will still read the code and finish pairing automatically.</string>
+    <string name="adb_auto_pair_success">Paired successfully. Shizuku has been started</string>
+    <string name="adb_auto_pair_failed">Auto pairing incomplete: %1$s</string>
+    <string name="adb_auto_pair_timeout">timed out</string>
+    <string name="adb_auto_pair_a11y_lost">accessibility service disconnected</string>
+    <string name="adb_auto_pair_no_pairing_port">pairing service port was not found</string>
+    <string name="adb_auto_pair_no_connect_port">paired successfully, but the wireless debugging connect port was not found. Return to Shizuku and tap Start to retry</string>
+    <string name="adb_auto_pair_start_failed">paired, but failed to start Shizuku: %1$s</string>
+    <string name="adb_auto_pair_failed_generic">unknown error</string>
+
     <!-- Adb -->
     <string name="dialog_adb_discovery">Searching for wireless debugging service</string>
     <string name="dialog_adb_discovery_message">Please enable \"Wireless debugging\" in \"Developer options\". \"Wireless debugging\" is automatically disabled when network changes.\n\nNote, do not disable \"Developer options\" or \"USB debugging\", or Shizuku will be stopped.</string>

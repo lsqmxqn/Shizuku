@@ -56,6 +56,10 @@ class AdbPairingTutorialActivity : AppBarActivity() {
                 }
             }
 
+            autoPair.setOnClickListener {
+                WirelessAutoPairUi.requestAutoPair(this@AdbPairingTutorialActivity)
+            }
+
             notificationOptions.setOnClickListener {
                 val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                 intent.putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)

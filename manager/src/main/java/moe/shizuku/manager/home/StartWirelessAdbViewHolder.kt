@@ -14,6 +14,7 @@ import androidx.fragment.app.FragmentActivity
 import moe.shizuku.manager.Helps
 import moe.shizuku.manager.R
 import moe.shizuku.manager.adb.AdbPairingTutorialActivity
+import moe.shizuku.manager.adb.WirelessAutoPairUi
 import moe.shizuku.manager.databinding.HomeItemContainerBinding
 import moe.shizuku.manager.databinding.HomeStartWirelessAdbBinding
 import moe.shizuku.manager.ktx.toHtml
@@ -49,12 +50,18 @@ class StartWirelessAdbViewHolder(binding: HomeStartWirelessAdbBinding, root: Vie
             binding.button2.setOnClickListener { v: View ->
                 onPairClicked(v.context)
             }
+            binding.autoPair.setOnClickListener { v: View ->
+                WirelessAutoPairUi.requestAutoPair(
+                    v.context.asActivity<FragmentActivity>()
+                ) { onPairClicked(v.context) }
+            }
             binding.text1.movementMethod = LinkMovementMethod.getInstance()
             binding.text1.text = context.getString(R.string.home_wireless_adb_description)
                 .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
         } else {
             binding.text1.text = context.getString(R.string.home_wireless_adb_description_pre_11)
                 .toHtml(HtmlCompat.FROM_HTML_OPTION_TRIM_WHITESPACE)
+            binding.autoPair.isVisible = false
             binding.button2.isVisible = false
             binding.button3.isVisible = false
         }
