@@ -7,6 +7,7 @@ on:
 
 jobs:
   build:
+    if: github.repository == 'RikkaApps/Shizuku'
     runs-on: ubuntu-latest
 
     steps:
