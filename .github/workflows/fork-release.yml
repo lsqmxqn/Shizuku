@@ -1,0 +1,81 @@
+name: Fork Release Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'self-*'
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+      RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+      RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+      RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Validate signing secrets
+        run: |
+          for name in RELEASE_KEYSTORE_BASE64 RELEASE_KEYSTORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
+            eval "value=\${$name}"
+            if [ -z "$value" ]; then
+              echo "::error::Missing secret $name. Add it in repository Settings > Secrets and variables > Actions."
+              exit 1
+            fi
+          done
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare signing config
+        run: |
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > release.p12
+          {
+            echo "KEYSTORE_FILE=../release.p12"
+            echo "KEYSTORE_PASSWORD=$RELEASE_KEYSTORE_PASSWORD"
+            echo "KEYSTORE_ALIAS=$RELEASE_KEY_ALIAS"
+            echo "KEYSTORE_ALIAS_PASSWORD=$RELEASE_KEY_PASSWORD"
+          } > signing.properties
+
+      - name: Build manager release APK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          echo 'android.sdk.channel=3' >> gradle.properties
+          echo 'android.native.buildOutput=verbose' >> gradle.properties
+          echo 'org.gradle.caching=true' >> gradle.properties
+          echo 'org.gradle.parallel=true' >> gradle.properties
+          ./gradlew :manager:assembleRelease
+
+      - name: Verify signature
+        run: |
+          APK=$(ls manager/build/outputs/apk/release/shizuku*-v*-release.apk | head -1)
+          echo "APK=$APK"
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs "$APK"
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shizuku-manager-release
+          path: |
+            manager/build/outputs/apk/release/*.apk
+            out/mapping/mapping-*.txt
+          if-no-files-found: error
+
+      - name: Clean signing files
+        if: always()
+        run: rm -f release.p12 signing.properties
